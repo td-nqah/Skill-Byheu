@@ -36,3 +36,15 @@ Trước khi vẽ, luôn chọn đúng định dạng đầu ra phù hợp với
 2. **Chọn định dạng** theo Bảng 1 (mặc định ưu tiên **HTML + Inline SVG** nếu không có yêu cầu khác).
 3. **Sinh mã sơ đồ hoàn chỉnh** (self-contained, mở được trực tiếp trên trình duyệt hoặc import vào draw.io).
 4. **Kiểm tra chéo:** Đảm bảo đủ tác nhân, lớp, thông điệp, khóa ngoại và không có lỗi chính tả tiếng Việt trước khi bàn giao.
+
+## 4. Nguồn tham chiếu & Quy trình kiểm tra cập nhật
+
+Skill này tổng hợp tinh hoa từ 3 kho mã nguồn mở sau:
+1. `https://github.com/cathrynlavery/diagram-design` (HTML + Inline SVG, thiết kế editorial, bảng màu & typography)
+2. `https://github.com/Agents365-ai/drawio-skill` (`.drawio` XML, ký hiệu UML 2.5 đặc thù, Swimlanes)
+3. `https://github.com/imxv/pretty-mermaid-skills` (Mermaid themes & render SVG/PNG cục bộ)
+
+**Khi người dùng hỏi *"có bản cập nhật chưa"* hoặc *"update skill diagram-bh"*:**
+1. Dùng `search_web` kiểm tra các commit/release mới nhất của cả 3 repository trên.
+2. Đối chiếu các tính năng, quy tắc layout, loại sơ đồ hoặc theme mới với nội dung hiện tại trong `SKILL.md`.
+3. Tóm tắt các điểm mới cho người dùng và cập nhật trực tiếp vào `diagram-bh/SKILL.md` (cũng như đồng bộ lên repo `Skill-Byheu` nếu được yêu cầu).
