@@ -1,50 +1,127 @@
 ---
 name: diagram-bh
-description: Tổng hợp phương pháp thiết kế và xuất sơ đồ kỹ thuật chuẩn UML 2.5, ERD, kiến trúc hệ thống và wireframe cho báo cáo/tài liệu tiếng Việt. Tự động chọn định dạng tối ưu (HTML + inline SVG, draw.io XML, hoặc Mermaid) tùy theo loại sơ đồ để đảm bảo sắc nét, không lỗi font/chồng chữ và dễ chỉnh sửa. Kích hoạt khi người dùng yêu cầu vẽ sơ đồ UML, ERD, kiến trúc hệ thống, luồng nghiệp vụ hoặc wireframe.
+description: Unified technical diagramming skill (UML 2.5, ERD 3NF, system architecture, C4, BPMN, flowcharts, wireframes, and 50+ data/process visuals) optimized for Vietnamese reports and technical documentation (báo cáo đồ án, phân tích thiết kế hệ thống OOAD). Auto-routes between self-contained HTML + Inline SVG, draw.io XML (.drawio), and Mermaid. Triggers on requests to draw/design/convert diagrams, UML, ERD, sequence, class, use case, robustness BCE, activity swimlanes, architecture, or .drawio files (vẽ sơ đồ, thiết kế hệ thống).
 ---
 
-# Diagram Design by Heu (`diagram-design-byheu`)
+# Diagram-BH (`diagram-bh`)
 
-Skill tổng hợp quy trình chọn công cụ, định dạng và tiêu chuẩn trình bày cho mọi loại sơ đồ kỹ thuật (đặc biệt tối ưu cho báo cáo phân tích thiết kế hệ thống OOAD / UML 2.5 bằng tiếng Việt).
+Unified diagramming skill combining editorial HTML+SVG precision, draw.io mxGraph XML authoring, formal UML 2.5 / C4 / ERD standards, and Mermaid workflows.
 
-## 1. Bảng định tuyến định dạng theo loại sơ đồ
+> **MANDATORY OUTPUT LANGUAGE RULE:**
+> Although these instructions are in English to minimize input tokens, **ALL generated diagram content** (titles, node labels, edge labels, legends, annotations, summaries, and explanations) **MUST be in Vietnamese** (tiếng Việt có dấu đầy đủ, chuẩn ngữ pháp), unless the user explicitly requests English. Keep standard technical tokens (`PK`, `FK`, `unique`, `NOT NULL`, `alt`, `opt`, `loop`, `<<boundary>>`, `<<control>>`, `<<entity>>`, HTTP methods, SQL types) as-is.
 
-Trước khi vẽ, luôn chọn đúng định dạng đầu ra phù hợp với bản chất sơ đồ:
+---
 
-| Loại sơ đồ | Định dạng khuyên dùng | Lý do & Tiêu chuẩn |
-| :--- | :--- | :--- |
-| **Class Diagram** (Miền & Chi tiết), **ERD** (CSDL 3NF), **Sequence Diagram**, **State Machine**, **Screen Flow**, **Kiến trúc 3 tầng / Deployment** | **HTML + Inline SVG** *(phong cách editorial)* | Kiểm soát tọa độ tuyệt đối, không bị vỡ khung hoặc chồng chữ tiếng Việt khi xuất PDF/Word, dễ nhúng bảng màu & typography đồng bộ. |
-| **Use Case Diagram**, **Actor Generalization**, **Robustness (BCE)**, **Activity Diagram (Swimlanes)** | **draw.io XML (`.drawio`)** *(hoặc SVG chuẩn UML)* | Có sẵn ký hiệu chuẩn UML 2.5 (Actor người que, `<<boundary>>`, `<<control>>`, `<<entity>>`, làn Swimlane) và cho phép người dùng mở bằng draw.io để kéo thả chỉnh tay. |
-| **Sơ đồ cần quản lý bằng text/Git** (Sequence, Class, State, ERD viết nhanh) | **Mermaid** *(kèm theme tùy chỉnh)* | Gọn nhẹ, dễ diff trên Git, phù hợp khi cần sinh nhanh nhiều biến thể từ văn bản đặc tả. |
+## 1. Format Routing Table
 
-## 2. Nguyên tắc thiết kế bắt buộc (Chống "Mermaid Slop")
+Select the optimal output format before drawing:
 
-1. **Tiếng Việt & Typography:**
-   - Luôn khai báo font hỗ trợ tiếng Việt đầy đủ (ví dụ: `Inter`, `Segoe UI`, `Roboto`, hoặc `Times New Roman` cho tài liệu học thuật).
-   - Đặt `padding` và `viewBox` dư tối thiểu 16-24px quanh nhãn để không bao giờ bị cắt chữ hoặc đè đường nối.
-2. **Bố cục & Đường nối:**
-   - Ưu tiên đường nối trực giao (orthogonal) hoặc đường cong mượt có điểm neo rõ ràng; tránh cắt chéo qua hộp nội dung.
-   - Giữ độ tương phản cao (chữ đen/xám đậm trên nền trắng hoặc nền nhạt trung tính), hạn chế bóng đổ nặng (drop shadow) gây rối mắt khi in ấn.
-3. **Chuẩn UML 2.5 & CSDL:**
-   - **Class / ERD:** Ghi rõ phạm vi truy cập (`-`, `+`, `#`), kiểu dữ liệu, khóa (`PK`, `FK`, `unique`) và bản số (`1`, `0..*`, `1..*`).
-   - **Sequence:** Phân biệt rõ nét liền (gọi đồng bộ) và nét đứt (phản hồi), dùng đúng khung kết hợp (`alt`, `opt`, `loop`).
-   - **Robustness BCE:** Tuân thủ nghiêm ngặt quy tắc kết nối: Actor chỉ nối Boundary; Boundary chỉ nối Actor và Control; Entity chỉ nối Control.
+| Diagram Type | Recommended Format | Rationale & Standard |
+|---|---|---|
+| **Biểu đồ lớp miền & chi tiết** (Domain/Detailed Class), **ERD** (Chuẩn CSDL 3NF), **Sequence**, **State Machine**, **Architecture** (3-tier, C4, Deployment, Delta), **Data Flow**, **Screen Flow**, **Sankey / Gantt / Quadrant / Timeline / Wardley / Story Map** | **HTML + Inline SVG** *(default, editorial style)* | Absolute coordinate control, zero Vietnamese diacritic clipping/overlap when printing to Word/PDF, consistent typography and semantic palette. |
+| **Use Case Diagram** (*Actor người que*), **Actor Generalization**, **Robustness (BCE)**, **Activity Diagram (Swimlanes / Làn bơi)**, **Network Topology**, **BPMN** | **draw.io XML (`.drawio`)** *(or UML-standard SVG)* | Native UML 2.5 shapes (stick-figure Actor, `<<boundary>>`, `<<control>>`, `<<entity>>`, swimlanes) and drag-and-drop editing in VS Code (`hediet.vscode-drawio`) or draw.io. |
+| **Quick text-first / Git-diffable diagrams** (Sequence, Class, State, ERD, Git Graph) | **Mermaid** *(with custom theme)* | Lightweight, easy Git diff, ideal for rapid variants from text specs. |
+| **Interactive Web Explorers** | **HTML+SVG Explore** / **React Flow** / **Cytoscape.js** | Use ELK/Dagre for auto-layout on dense graphs; provide search, filter, pan/zoom, and keyboard access. |
 
-## 3. Quy trình thực hiện
+---
 
-1. **Xác định loại sơ đồ & mục đích** (in báo cáo Word/PDF hay chỉnh sửa tiếp trên draw.io/Git).
-2. **Chọn định dạng** theo Bảng 1 (mặc định ưu tiên **HTML + Inline SVG** nếu không có yêu cầu khác).
-3. **Sinh mã sơ đồ hoàn chỉnh** (self-contained, mở được trực tiếp trên trình duyệt hoặc import vào draw.io).
-4. **Kiểm tra chéo:** Đảm bảo đủ tác nhân, lớp, thông điệp, khóa ngoại và không có lỗi chính tả tiếng Việt trước khi bàn giao.
+## 2. HTML + Inline SVG Design System (Anti-"Mermaid Slop")
 
-## 4. Nguồn tham chiếu & Quy trình kiểm tra cập nhật
+### Philosophy & Complexity Budget
+- **Target density: 4/10.** Every node must represent a distinct idea; if a 3-column table communicates better, use a table.
+- **Per-diagram budget:** Max **9 nodes**, **12 arrows**, **2 focal (`accent`) elements**, **2 annotation callouts**. If exceeded, split into Overview + Detail (exception: `faithful` import mode allows up to 24 zoned nodes).
+- **4px Grid & Vietnamese Safe Margins:** Node origins, widths, heights, gaps, and padding must be divisible by 4. Always add **16–24px padding** and extra `viewBox` margin so Vietnamese diacritics (*dấu tiếng Việt*: `ă`, `â`, `đ`, `ê`, `ô`, `ơ`, `ư`, tone marks) never clip or touch borders.
 
-Skill này tổng hợp tinh hoa từ 3 kho mã nguồn mở sau:
-1. `https://github.com/cathrynlavery/diagram-design` (HTML + Inline SVG, thiết kế editorial, bảng màu & typography)
-2. `https://github.com/Agents365-ai/drawio-skill` (`.drawio` XML, ký hiệu UML 2.5 đặc thù, Swimlanes)
-3. `https://github.com/imxv/pretty-mermaid-skills` (Mermaid themes & render SVG/PNG cục bộ)
+### Typography & Palette
+- **Fonts (Vietnamese-safe):**
+  - Editorial/UI: `Inter`, `Segoe UI`, `Roboto` (sans-serif) for node names; `Geist Mono` / `Consolas` ONLY for ports, URLs, SQL types, commands (never blanket mono).
+  - Academic/Report (*Báo cáo đồ án / tài liệu Word*): `Times New Roman`, high-contrast black/dark-gray on white (`#FFFFFF` / `#F5F5F5`).
+- **Styling rules:** No heavy drop shadows (`box-shadow` out, 1px hairline borders in). Max `rx=6` (`6–10px` radius, never `rounded-2xl` pills).
+- **Semantic roles:** `paper` (page bg), `ink` (primary text/stroke), `muted`/`soft` (secondary text/default arrows), `rule` (hairline borders), `accent` (1–2 focal elements max), `link` (HTTP/API/external calls).
 
-**Khi người dùng hỏi *"có bản cập nhật chưa"* hoặc *"update skill diagram-bh"*:**
-1. Dùng `search_web` kiểm tra các commit/release mới nhất của cả 3 repository trên.
-2. Đối chiếu các tính năng, quy tắc layout, loại sơ đồ hoặc theme mới với nội dung hiện tại trong `SKILL.md`.
-3. Tóm tắt các điểm mới cho người dùng và cập nhật trực tiếp vào `diagram-bh/SKILL.md` (cũng như đồng bộ lên repo `Skill-Byheu` nếu được yêu cầu).
+### 6 Mandatory Connector Rules (Zero-Tolerance)
+1. **Orthogonal only:** Use rounded right-angle elbows (`r=8`, min `r=6`); straight `<line>` only when sharing x or y. No diagonal slants.
+2. **Label gap:** Every arrow label sits on an opaque `fill="{paper}"` mask `<rect>` with a 6–10px visible gap from its stroke; never use vertical `writing-mode` text.
+3. **No overlaps:** Offset parallel routes by ≥12px; use a bridge/hop at crossings.
+4. **Fan attach points:** Distribute connectors on one box edge at `L * k / (N + 1)`, ≥12px apart.
+5. **No transit behind non-endpoint boxes:** Reroute around boxes. If geometrically unavoidable: dashed stroke (`4,3`), label at visible end, no marker on intervening box.
+6. **Draw order & Accessible SVG:** Draw arrows *before* boxes so lines sit behind nodes. Root `<svg>` must carry `role="img"`, `aria-labelledby="<slug>-title <slug>-desc"`, with `<title>` as first child before `<defs>`. Wrap in `overflow-x: auto` with `min-width` equal to `viewBox` width.
+
+### Output Structure
+- Produce a **single self-contained `.html` file** (embedded CSS, inline SVG, no external images). Static by default; if motion is requested, respect `prefers-reduced-motion: reduce`.
+
+---
+
+## 3. UML 2.5, Database & OOAD Standards (Chuẩn báo cáo tiếng Việt)
+
+- **Class Diagram (*Biểu đồ lớp miền & chi tiết*):**
+  - Include visibility (`+` public, `-` private, `#` protected), data types, and multiplicity (*bản số*: `1`, `0..1`, `0..*`, `1..*`).
+  - Relationship arrows: Inheritance (`endArrow=block;endFill=0`), Realization (`dashed=1;endArrow=block;endFill=0`), Composition (`startArrow=diamond;startFill=1`), Aggregation (`startArrow=diamond;startFill=0`), Dependency (`dashed=1;endArrow=open`), Association (`endArrow=open`).
+- **ERD / Database Schema (*Chuẩn CSDL 3NF*):**
+  - Clearly mark `PK`, `FK`, `unique`, `NOT NULL`, SQL types, and Crow's Foot cardinality (`ERone`, `ERmany`, `ERmandOne`, `ERzeroToOne`).
+  - Route foreign keys in dedicated gutters/ports; never run connectors underneath table boxes or column text.
+- **Sequence Diagram:**
+  - Solid arrow (`endArrow=block;endFill=1`) for synchronous calls; dashed open arrow (`dashed=1;endArrow=open;endFill=0`) for returns.
+  - Use UML combined fragments (*Khung kết hợp*): `alt`, `opt`, `loop`.
+- **Robustness Diagram (BCE):**
+  - Strict connection rules: **Actor** connects ONLY to **Boundary** (`<<boundary>>`); **Boundary** connects ONLY to **Actor** and **Control** (`<<control>>`); **Entity** (`<<entity>>`) connects ONLY to **Control**.
+- **Source Fidelity:** When visualizing existing code/schemas, preserve source IDs/names and explicitly flag inferred relationships.
+
+---
+
+## 4. draw.io XML (`.drawio`) Authoring Spec
+
+### Minimal Valid Skeleton
+```xml
+<mxfile host="Electron" modified="" version="26.0.0">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1"
+                  tooltips="1" connect="1" arrows="1" fold="1"
+                  page="1" pageScale="1" pageWidth="1169" pageHeight="827"
+                  math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Cells go here -->
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+```
+
+### Critical Rules
+- `id="0"` and `id="1"` are **mandatory** first cells; all cell `id`s must be globally unique per `<diagram>` page.
+- Align shapes to **10px grid** (standard box `120x60`, swimlane `160x80`+, A4 landscape `1169x827`).
+- Children inside a swimlane/container (`parent="tier1"`) use coordinates **relative** to that container; cross-tier connectors use `parent="1"`.
+- Always set `whiteSpace=wrap;html=1;` on vertices; escape XML chars (`&` -> `&amp;`, `<` -> `&lt;`, `>` -> `&gt;`).
+- **Sequence lifelines:** Use floating edges (`edge="1" parent="1"`) with `<mxPoint as="sourcePoint" />` and `<mxPoint as="targetPoint" />` inside `<mxGeometry>` instead of `source`/`target`.
+- **Semantic Palette:** Primary `#dae8fc`/`#6c8ebf`, Success `#d5e8d4`/`#82b366`, Warning `#fff2cc`/`#d6b656`, Error `#f8cecc`/`#b85450`, Neutral `#f5f5f5`/`#666666`, External `#e1d5e7`/`#9673a6`.
+
+---
+
+## 5. Execution & Pre-Output Gate
+
+1. **Clarify & Route:** Identify diagram type, audience, and format (default: HTML + Inline SVG).
+2. **Plan Layout:** Organize into tiers/rows, enforce complexity budget and grid alignment.
+3. **Generate:** Emit complete, self-contained HTML+SVG, `.drawio` XML, or Mermaid code with **Vietnamese labels**.
+4. **Pre-Output Verification:**
+   - [ ] All labels, titles, and explanations are in **Vietnamese** without spelling errors or clipped diacritics.
+   - [ ] Zero overlapping boxes, zero connector-through-box crossings, all arrow labels masked.
+   - [ ] UML 2.5 / ERD / BCE rules satisfied (visibility, types, `PK`/`FK`, multiplicity, BCE constraints).
+   - [ ] `.drawio` XML is well-formed (`id="0"`, `id="1"`, valid `source`/`target`/`parent` refs).
+
+---
+
+## 6. Reference Sources & Auto-Update Protocol
+
+This skill consolidates and synthesizes best practices from the following upstream sources:
+1. **diagram-design** (`https://github.com/cathrynlavery/diagram-design`) — Editorial HTML + Inline SVG design system, 54 visual types, 6 connector rules, complexity budget, import/export workflows.
+2. **drawio-skill & draw-io-diagram-generator** (`https://github.com/Agents365-ai/drawio-skill`) — `.drawio` mxGraph XML authoring, UML 2.5 & ER shapes, swimlanes, validation rules.
+3. **pretty-mermaid-skills** (`https://github.com/imxv/pretty-mermaid-skills`) — Mermaid themes and local SVG/PNG rendering.
+4. **uml-and-software-architecture-visualization** — Formal UML 2.5, C4, BPMN, DBML, Structurizr, XMI/UMLDI, and interactive architecture explorer patterns.
+5. **Skill-Byheu (Master Repo)** (`https://github.com/td-nqah/Skill-Byheu/tree/main/Diagram-ByHeu`) — Canonical Vietnamese-adapted distribution of `diagram-bh`.
+
+### When the user asks *"có bản cập nhật chưa"* or *"update skill diagram-bh"*:
+1. Use `search_web` to check the latest commits/releases across the upstream repositories above (and `td-nqah/Skill-Byheu`).
+2. Compare new diagram types, layout rules, XML recipes, or themes against this `SKILL.md`.
+3. Summarize the new improvements in **Vietnamese** for the user, update `diagram-bh/SKILL.md` locally, and push to `td-nqah/Skill-Byheu` (`Diagram-ByHeu/SKILL.md`) if requested.
