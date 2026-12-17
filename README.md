@@ -1,6 +1,4 @@
-﻿# Skill-Byheu
-
-Kho lưu trữ các **Agent Skills** cá nhân hóa, tối ưu hóa cho **tiếng Việt**, tiết kiệm token đầu vào và chuẩn hóa đầu ra cho Antigravity / AI Coding Agents.
+﻿<h1 align="center">SkillByHeu ★</h1>
 
 ---
 
