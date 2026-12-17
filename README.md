@@ -6,13 +6,13 @@ Kho lưu trữ các **Agent Skills** cá nhân hóa, tối ưu hóa cho **tiến
 
 ## Tổng quan nhanh
 
-| Thư mục | Tên Skill | Chức năng chính | Đầu ra mặc định |
-| :--- | :--- | :--- | :--- |
-| [`Diagram-Bh`](./Diagram-Bh/SKILL.md) | `diagram-bh` | Vẽ sơ đồ UML 2.5, ERD 3NF, kiến trúc hệ thống, `.drawio`, HTML+SVG | Tiếng Việt (HTML+SVG / `.drawio` / Mermaid) |
-| [`Epub-Bh`](./Epub-Bh/SKILL.md) | `epub-bh` | Dịch truyện EPUB (Trung/Anh → Việt), thẩm định 10/10, đóng gói xuất bản | Tiếng Việt (`.epub`) |
-| [`Humanizer-Bh`](./Humanizer-Bh/SKILL.md) | `humanizer-bh` | Khử văn phong AI, paraphrase giảm đạo văn, định dạng `.docx` học thuật | Tiếng Việt (`.docx` / văn bản) |
-| [`Package-Bh`](./Package-Bh/SKILL.md) | `package-bh` | Đóng gói phiên chat (`Package.md`), quét file nặng, bảo vệ quota token | Tiếng Việt (`Package.md`) |
-| [`WebDesign-Bh`](./WebDesign-Bh/SKILL.md) | `web-design-bh` | Thiết kế giao diện web, `shadcn/ui` + Tailwind CSS, audit UI/UX | Code UI + báo cáo `file:line` |
+| Tên Skill | Chức năng chính |
+| :--- | :--- |
+| [`diagram-bh`](./Diagram-Bh/SKILL.md) | Vẽ sơ đồ UML 2.5, ERD 3NF, kiến trúc hệ thống, `.drawio`, HTML+SVG |
+| [`epub-bh`](./Epub-Bh/SKILL.md) | Dịch truyện EPUB (Trung/Anh → Việt), thẩm định 10/10, đóng gói xuất bản |
+| [`humanizer-bh`](./Humanizer-Bh/SKILL.md) | Khử văn phong AI, paraphrase giảm đạo văn, định dạng `.docx` học thuật |
+| [`package-bh`](./Package-Bh/SKILL.md) | Đóng gói phiên chat (`Package.md`), quét file nặng, bảo vệ quota token |
+| [`web-design-bh`](./WebDesign-Bh/SKILL.md) | Thiết kế giao diện web, `shadcn/ui` + Tailwind CSS, audit UI/UX |
 
 ---
 
