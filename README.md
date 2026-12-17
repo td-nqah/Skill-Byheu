@@ -1,4 +1,4 @@
-﻿<h1 align="center">Skill-Bh ★</h1>
+﻿<h1 align="center">Skill-ByHeu ★</h1>
 
 ## Tổng quan
 
