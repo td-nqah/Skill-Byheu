@@ -14,8 +14,6 @@
 
 </div>
 
----
-
 ## Nội dung các Skill
 
 ### 1. `Diagram-Bh` (`diagram-bh`)
@@ -51,8 +49,6 @@
 &emsp;&emsp;&emsp;a. Tránh "AI slop" (lạm dụng gradient tím/be, `rounded-2xl`, card lồng card, eyebrow thừa).  
 &emsp;&emsp;&emsp;b. Kỷ luật typography (tối đa 2 font, 3 bậc cỡ chữ thân bài, `tabular-nums`), bố cục mở đầu theo loại trang.  
 &emsp;&emsp;&emsp;c. Bộ **Web Interface Guidelines Audit** kiểm tra Accessibility, Focus, Forms, Hydration, Performance và Anti-patterns theo định dạng `file:line`.
-
----
 
 ## Cài đặt nhanh
 
