@@ -119,9 +119,9 @@ This skill consolidates and synthesizes best practices from the following upstre
 2. **drawio-skill & draw-io-diagram-generator** (`https://github.com/Agents365-ai/drawio-skill`) — `.drawio` mxGraph XML authoring, UML 2.5 & ER shapes, swimlanes, validation rules.
 3. **pretty-mermaid-skills** (`https://github.com/imxv/pretty-mermaid-skills`) — Mermaid themes and local SVG/PNG rendering.
 4. **uml-and-software-architecture-visualization** — Formal UML 2.5, C4, BPMN, DBML, Structurizr, XMI/UMLDI, and interactive architecture explorer patterns.
-5. **Skill-Byheu (Master Repo)** (`https://github.com/td-nqah/Skill-Byheu/tree/main/Diagram-ByHeu`) — Canonical Vietnamese-adapted distribution of `diagram-bh`.
+5. **Skill-Byheu (Master Repo)** (`https://github.com/td-nqah/Skill-Byheu/tree/main/Diagram-Bh`) — Canonical Vietnamese-adapted distribution of `diagram-bh`.
 
 ### When the user asks *"có bản cập nhật chưa"* or *"update skill diagram-bh"*:
 1. Use `search_web` to check the latest commits/releases across the upstream repositories above (and `td-nqah/Skill-Byheu`).
 2. Compare new diagram types, layout rules, XML recipes, or themes against this `SKILL.md`.
-3. Summarize the new improvements in **Vietnamese** for the user, update `diagram-bh/SKILL.md` locally, and push to `td-nqah/Skill-Byheu` (`Diagram-ByHeu/SKILL.md`) if requested.
+3. Summarize the new improvements in **Vietnamese** for the user, update `diagram-bh/SKILL.md` locally, and push to `td-nqah/Skill-Byheu` (`Diagram-Bh/SKILL.md`) if requested.

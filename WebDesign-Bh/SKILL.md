@@ -79,9 +79,9 @@ This skill consolidates and synthesizes best practices from:
 2. **frontend-ui-engineering** — Component architecture, state hierarchy, WCAG AA accessibility, production UI patterns.
 3. **gemini-frontend-design** (Google Gemini) — Tailored visual direction, 3-size typography discipline, hero/format matching, calibrated motion.
 4. **ui-styling** (claudekit) — `shadcn/ui`, Tailwind CSS `@theme`, `react-hook-form` + `zod` patterns.
-5. **Skill-Byheu (Master Repo)** (`https://github.com/td-nqah/Skill-Byheu/tree/main/WebDesign-ByHeu`) — Canonical distribution of `web-design-bh`.
+5. **Skill-Byheu (Master Repo)** (`https://github.com/td-nqah/Skill-Byheu/tree/main/WebDesign-Bh`) — Canonical distribution of `web-design-bh`.
 
 ### When the user asks *"có bản cập nhật chưa"* or *"update skill web-design-bh"*:
 1. Use `search_web` to check latest commits/releases on `vercel-labs/web-interface-guidelines`, `ui.shadcn.com`, and `td-nqah/Skill-Byheu`.
 2. Compare new rules, component patterns, or audit checks against this `SKILL.md`.
-3. Summarize changes and update `web-design-bh/SKILL.md` locally + push to `td-nqah/Skill-Byheu` (`WebDesign-ByHeu/SKILL.md`) if requested.
+3. Summarize changes and update `web-design-bh/SKILL.md` locally + push to `td-nqah/Skill-Byheu` (`WebDesign-Bh/SKILL.md`) if requested.
