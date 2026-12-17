@@ -4,7 +4,7 @@ Kho lưu trữ các **Agent Skills** cá nhân hóa, tối ưu hóa cho **tiến
 
 ---
 
-## Tổng quan nhanh
+## Tổng quan
 
 <div align="center">
 
@@ -20,7 +20,7 @@ Kho lưu trữ các **Agent Skills** cá nhân hóa, tối ưu hóa cho **tiến
 
 ---
 
-## Chi tiết từng Skill
+## Nội dung các Skill
 
 ### 1. `Diagram-Bh` (`diagram-bh`)
 &emsp;&emsp;\- **Mục đích:** Hợp nhất quy trình vẽ sơ đồ kỹ thuật chuẩn **UML 2.5**, **ERD 3NF**, **C4**, **BPMN**, **Robustness (BCE)**, **Swimlanes** và hơn 50 loại biểu đồ dữ liệu/kiến trúc.  
