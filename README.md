@@ -50,8 +50,7 @@ Kho lưu trữ các **Agent Skills** cá nhân hóa, tối ưu hóa cho **tiến
 \- **Nội dung chính:**  
   a. Tránh "AI slop" (lạm dụng gradient tím/be, `rounded-2xl`, card lồng card, eyebrow thừa).  
   b. Kỷ luật typography (tối đa 2 font, 3 bậc cỡ chữ thân bài, `tabular-nums`), bố cục mở đầu theo loại trang.  
-  c. Bộ **Web Interface Guidelines Audit** kiểm tra Accessibility, Focus, Forms, Hydration, Performance và Anti-patterns theo định dạng `file:line`.  
-\- **Nguồn tham khảo:** `vercel-labs/web-interface-guidelines`, `ui.shadcn.com`, `frontend-ui-engineering`, `gemini-frontend-design`.
+  c. Bộ **Web Interface Guidelines Audit** kiểm tra Accessibility, Focus, Forms, Hydration, Performance và Anti-patterns theo định dạng `file:line`.
 
 ---
 
