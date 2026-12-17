@@ -1,6 +1,6 @@
 ﻿<h1 align="center">Skill-ByHeu ★</h1>
 
-### Tổng quan
+<h3><big>Tổng quan</big></h3>
 
 <div align="center">
 
@@ -16,7 +16,7 @@
 
 ---
 
-### Nội dung các Skill
+<h3><big>Nội dung các Skill</big></h3>
 
 ### 1. `Diagram-Bh` (`diagram-bh`)
 &emsp;&emsp;\- **Mục đích:** Hợp nhất quy trình vẽ sơ đồ kỹ thuật chuẩn **UML 2.5**, **ERD 3NF**, **C4**, **BPMN**, **Robustness (BCE)**, **Swimlanes** và hơn 50 loại biểu đồ dữ liệu/kiến trúc.  
@@ -54,7 +54,7 @@
 
 ---
 
-### Cài đặt nhanh
+<h3><big>Cài đặt nhanh</big></h3>
 
 Sao chép thư mục skill bạn muốn dùng vào thư mục global skills của Antigravity:
 
